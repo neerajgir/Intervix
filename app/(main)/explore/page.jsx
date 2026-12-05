@@ -1,0 +1,29 @@
+import { Suspense } from 'react';
+import { getInterviewers } from '@/actions/explore';
+import PageHeader from '@/components/reusables';
+import ExploreGrid from './_components/ExploreGrid';
+
+async function InterviewersSection() {
+  const interviewers = await getInterviewers();
+  return <ExploreGrid interviewers={interviewers} />;
+}
+
+const ExplorePage = () => {
+  return (
+    <main className="min-h-screen bg-black">
+      <PageHeader
+        label="Explore"
+        gray="Find your"
+        gold="expert interviewer"
+        description="Browse senior engineer from top companies."
+      />
+      <div className="max-w-6xl mx-auto px-8 xl:px-0 py-10">
+        <Suspense fallback={<div className="text-neutral-400">Loading interviewers...</div>}>
+          <InterviewersSection />
+        </Suspense>
+      </div>
+    </main>
+  );
+};
+
+export default ExplorePage;

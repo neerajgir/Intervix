@@ -32,7 +32,7 @@ const OnBoardingPage = () => {
     const isInterviewValid = 
     form.title.trim() &&
     form.company.trim() &&
-    form.yearsExp.trim() &&
+    String(form.yearsExp ?? "").trim() &&
     form.bio.trim() &&
     form.categories.length > 0;
 
