@@ -10,9 +10,28 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_LABEL, EXPECT_ITEMS } from "@/lib/data";
+import { Suspense } from "react";
 import { GravityStarsBackground } from "@/components/animate-ui/backgrounds/gravity-stars";
 
-export default async function InterviewerProfilePage({ params }) {
+export default function InterviewerProfilePage({ params }) {
+  return (
+    <main className="min-h-screen bg-black">
+      <Suspense
+        fallback={
+          <div className="max-w-6xl mx-auto px-8 py-20 space-y-8" aria-hidden>
+            <div className="h-24 w-24 animate-pulse rounded-2xl bg-white/10" />
+            <div className="h-10 w-64 animate-pulse rounded bg-white/10" />
+            <div className="h-72 animate-pulse rounded-2xl bg-white/5" />
+          </div>
+        }
+      >
+        <InterviewerProfileContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function InterviewerProfileContent({ params }) {
   const { id } = await params;
 
   const user = await currentUser();
@@ -31,7 +50,7 @@ export default async function InterviewerProfilePage({ params }) {
   if (!interviewer) notFound();
 
   return (
-    <main className="min-h-screen bg-black">
+    <>
       {/* ── Hero identity banner ── */}
       <section className="relative border-b border-white/8 overflow-hidden">
         <GravityStarsBackground className="absolute inset-0"/>
@@ -167,6 +186,6 @@ export default async function InterviewerProfilePage({ params }) {
           />
         </div>
       </div>
-    </main>
+    </>
   );
 }
